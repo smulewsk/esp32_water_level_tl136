@@ -1,0 +1,78 @@
+G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,10.0.2*
+G04 #@! TF.CreationDate,2026-11-18T11:47:38+01:00*
+G04 #@! TF.ProjectId,esp32c6_tl136,65737033-3263-4365-9f74-6c3133362e6b,rev?*
+G04 #@! TF.SameCoordinates,Original*
+G04 #@! TF.FileFunction,Soldermask,Bot*
+G04 #@! TF.FilePolarity,Negative*
+%FSLAX46Y46*%
+G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
+G04 Created by KiCad (PCBNEW 10.0.2) date 2026-11-18 11:47:38*
+%MOMM*%
+%LPD*%
+G01*
+G04 APERTURE LIST*
+G04 Aperture macros list*
+%AMRoundRect*
+0 Rectangle with rounded corners*
+0 $1 Rounding radius*
+0 $2 $3 $4 $5 $6 $7 $8 $9 X,Y pos of 4 corners*
+0 Add a 4 corners polygon primitive as box body*
+4,1,4,$2,$3,$4,$5,$6,$7,$8,$9,$2,$3,0*
+0 Add four circle primitives for the rounded corners*
+1,1,$1+$1,$2,$3*
+1,1,$1+$1,$4,$5*
+1,1,$1+$1,$6,$7*
+1,1,$1+$1,$8,$9*
+0 Add four rect primitives between the rounded corners*
+20,1,$1+$1,$2,$3,$4,$5,0*
+20,1,$1+$1,$4,$5,$6,$7,0*
+20,1,$1+$1,$6,$7,$8,$9,0*
+20,1,$1+$1,$8,$9,$2,$3,0*%
+G04 Aperture macros list end*
+%ADD10C,3.200000*%
+%ADD11RoundRect,0.249999X-1.250001X-1.250001X1.250001X-1.250001X1.250001X1.250001X-1.250001X1.250001X0*%
+%ADD12C,3.000000*%
+%ADD13RoundRect,0.250000X-0.625000X0.350000X-0.625000X-0.350000X0.625000X-0.350000X0.625000X0.350000X0*%
+%ADD14O,1.750000X1.200000*%
+%ADD15RoundRect,0.250000X-1.050000X1.050000X-1.050000X-1.050000X1.050000X-1.050000X1.050000X1.050000X0*%
+%ADD16C,2.600000*%
+G04 APERTURE END LIST*
+D10*
+G04 #@! TO.C,H1*
+X39010072Y-27150000D03*
+G04 #@! TD*
+G04 #@! TO.C,BT1*
+X52558644Y-82950000D03*
+X108168644Y-82950000D03*
+D11*
+X44113644Y-82950000D03*
+D12*
+X117013644Y-82950000D03*
+G04 #@! TD*
+D13*
+G04 #@! TO.C,J1*
+X90010072Y-42770000D03*
+D14*
+X90010072Y-44770000D03*
+X90010072Y-46770000D03*
+X90010072Y-48770000D03*
+X90010072Y-50770000D03*
+X90010072Y-52770000D03*
+G04 #@! TD*
+D15*
+G04 #@! TO.C,J2*
+X41260072Y-49850000D03*
+D16*
+X41260072Y-54930000D03*
+G04 #@! TD*
+D10*
+G04 #@! TO.C,H4*
+X122010072Y-67150000D03*
+G04 #@! TD*
+G04 #@! TO.C,H2*
+X122010072Y-27150000D03*
+G04 #@! TD*
+G04 #@! TO.C,H3*
+X39010072Y-67150000D03*
+G04 #@! TD*
+M02*

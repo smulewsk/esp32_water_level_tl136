@@ -1,0 +1,29 @@
+esp32_water_level_tl136
+Copyright (c) 2026 Sebastian Mulewski, Smart Prog (https://smart-prog.pl)
+
+This repository is source-available for NON-COMMERCIAL use only.
+Different parts are licensed as follows:
+
+1. Firmware - everything in firmware/
+   PolyForm Noncommercial License 1.0.0
+   Full text: LICENSES/PolyForm-Noncommercial-1.0.0.md
+   https://polyformproject.org/licenses/noncommercial/1.0.0
+
+   Required Notice: Copyright (c) 2026 Sebastian Mulewski, Smart Prog (https://smart-prog.pl)
+
+2. Hardware design files (hardware/: KiCad project, Gerbers, BOM, generator
+   scripts, enclosure sources and STL files), documentation and drawings
+   (docs/, README files)
+   Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+   (CC BY-NC-SA 4.0)
+   Full text: LICENSES/CC-BY-NC-SA-4.0.txt
+   https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Commercial use - for example selling devices, kits or boards built from this
+design, or using it as part of a paid product or service - is not permitted
+under these licenses. Contact the author for a commercial license.
+
+Third-party components keep their own licenses. The firmware is built with
+ESP-IDF by Espressif Systems (Apache License 2.0).
+
+THE PROJECT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

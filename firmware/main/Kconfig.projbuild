@@ -1,0 +1,153 @@
+menu "Water level sensor (TL-136) configuration"
+
+    menu "Network defaults"
+        help
+            Compile-time defaults. Values saved through the setup portal (NVS) take precedence.
+
+        config WIFI_SSID
+            string "WiFi SSID"
+            default ""
+
+        config WIFI_PASSWORD
+            string "WiFi password"
+            default ""
+
+        config MQTT_URI
+            string "MQTT broker URI"
+            default ""
+            help
+                e.g. mqtt://192.168.1.10 or mqtts://broker.example.com:8883
+
+        config MQTT_USERNAME
+            string "MQTT username"
+            default ""
+
+        config MQTT_PASSWORD
+            string "MQTT password"
+            default ""
+
+        config MQTT_TOPIC
+            string "MQTT topic prefix (device MAC is appended, no '/')"
+            default "water_level"
+
+        config MQTT_RETAIN
+            bool "Publish measurements as retained messages"
+            default y
+            help
+                The device sleeps most of the time; retained messages let new
+                subscribers see the last value immediately.
+
+        config HA_DISCOVERY
+            bool "Publish Home Assistant MQTT discovery"
+            default y
+    endmenu
+
+    menu "Timing"
+        config REPORT_INTERVAL_S
+            int "Reporting interval (s)"
+            default 1800
+
+        config RETRY_INTERVAL_S
+            int "Retry interval after a WiFi/MQTT failure (s)"
+            default 600
+
+        config TL136_WARMUP_MS
+            int "Loop supply warm-up before sampling (ms)"
+            default 1500
+            help
+                Time between enabling the 24 V boost converter and sampling
+                the 4-20 mA loop.
+    endmenu
+
+    menu "Board pins (esp32c6_tl136 PCB)"
+        config AP_MODE_GPIO
+            int "BOOT/setup button GPIO (LP GPIO, active low)"
+            default 2
+            help
+                IO2 is wired in parallel with IO9 to the BOOT button. Must be an
+                LP GPIO (0..7) to wake the chip from deep sleep.
+
+        config STATUS_LED_GPIO
+            int "Status LED GPIO (-1 to disable)"
+            default 10
+
+        config CHG_STAT_GPIO
+            int "TP4056 CHRG status GPIO (active low, -1 to disable)"
+            default 6
+
+        config TL136_POWER_GPIO
+            int "Loop supply (boost) enable GPIO"
+            default 7
+
+        config TL136_POWER_ACTIVE_HIGH
+            bool "Loop supply enable is active high"
+            default y
+            help
+                On the PCB IO7 drives Q4 (2N7002) which pulls the gate of the
+                high-side P-FET Q3 low: high = boost on. R10 keeps it off
+                during reset and deep sleep.
+
+        config TL136_ADC_CHANNEL
+            int "ADC1 channel of the loop shunt (IO0 = 0)"
+            default 0
+
+        config BAT_ADC_CHANNEL
+            int "ADC1 channel of VBAT/2 (IO1 = 1)"
+            default 1
+    endmenu
+
+    menu "Analog front-end"
+        config TL136_SHUNT_OHMS
+            int "Loop shunt resistor (ohms)"
+            default 100
+            help
+                R11 = 100 ohm 0.1 %: 4-20 mA -> 0.4-2.0 V.
+
+        config TL136_SAMPLES
+            int "ADC samples averaged per measurement"
+            default 32
+
+        config BATTERY_DIVIDER_R1
+            int "Battery divider top resistor R13 (ohms)"
+            default 100000
+
+        config BATTERY_DIVIDER_R2
+            int "Battery divider bottom resistor R14 (ohms)"
+            default 100000
+    endmenu
+
+    menu "Measurement defaults (changeable over MQTT)"
+        config SENSOR_RANGE_MM
+            int "TL-136 full-scale range (mm of water at 20 mA)"
+            default 5000
+
+        config SENSOR_OFFSET_MM
+            int "Height of the sensor membrane above the tank bottom (mm)"
+            default 0
+
+        config TANK_FULL_MM
+            int "Liquid level that counts as 100 % (mm from the tank bottom)"
+            default 2000
+
+        config TANK_CAPACITY_L
+            int "Tank capacity at 100 % (litres, 0 = do not report volume)"
+            default 0
+
+        config BATTERY_MIN_MV
+            int "Battery voltage for 0 % (mV)"
+            default 3300
+
+        config BATTERY_MAX_MV
+            int "Battery voltage for 100 % (mV)"
+            default 4150
+
+        config BATTERY_CUTOFF_MV
+            int "Skip the loop measurement below this battery voltage (mV)"
+            default 3200
+            help
+                The 24 V loop supply draws a large peak current. Below this
+                voltage (and when not charging) only the battery state is
+                reported.
+    endmenu
+
+endmenu

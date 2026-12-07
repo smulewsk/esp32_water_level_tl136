@@ -1,0 +1,24 @@
+# ESP-IDF
+firmware/build/
+firmware/build-*/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/managed_components/
+firmware/dependencies.lock
+
+# KiCad
+*-backups/
+*.lck
+~*.lck
+fp-info-cache
+*.kicad_prl
+_autosave-*
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

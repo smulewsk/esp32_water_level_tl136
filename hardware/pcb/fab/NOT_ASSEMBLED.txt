@@ -1,0 +1,5 @@
+Parts not placed by JLCPCB (leave out of the order or solder by hand):
+J1: THT, JST B6B-PH-K, hand-solder
+J2: THT, 5.08 mm terminal block, hand-solder
+BT1: THT, 18650 holder (MPD BH-18650-PC or equivalent), hand-solder
+U1: ESP32-C6-WROOM-1-N8 is not in the JLC parts library: consign it or solder by hand

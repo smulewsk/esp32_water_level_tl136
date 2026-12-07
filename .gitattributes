@@ -1,0 +1,6 @@
+*.stl      binary
+*.zip      binary
+*.png      binary
+*.gbr      text eol=lf
+*.drl      text eol=lf
+*.kicad_*  text eol=lf

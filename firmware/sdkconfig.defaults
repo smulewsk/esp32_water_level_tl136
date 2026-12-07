@@ -1,0 +1,21 @@
+# esp32_water_level_tl136 - project defaults (only values that differ from ESP-IDF defaults)
+CONFIG_IDF_TARGET="esp32c6"
+
+# 4 MB flash layout with two OTA slots
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_PARTITION_TABLE_TWO_OTA_LARGE=y
+
+# Console on the native USB Serial/JTAG (J1, IO12/IO13) - the board has no UART header
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+# Size-optimised build, quiet bootloader
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+CONFIG_BOOTLOADER_LOG_LEVEL_WARN=y
+
+# Battery powered: keep brownout detection on
+CONFIG_ESP_BROWNOUT_DET=y
+
+# Not used by this device
+# CONFIG_BT_ENABLED is not set
+# CONFIG_IEEE802154_ENABLED is not set
+# CONFIG_ETH_ENABLED is not set

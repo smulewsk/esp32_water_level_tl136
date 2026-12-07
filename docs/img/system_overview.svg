@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+    <pattern id="soil" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#efe6d6"/><circle cx="3" cy="4" r="1.2" fill="#cdbb9a"/><circle cx="10" cy="10" r="1" fill="#cdbb9a"/></pattern>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb2e0"/><stop offset="1" stop-color="#3f7fbf"/></linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="#ffffff"/>
+  <text x="40" y="44" font-size="26" font-weight="bold" fill="#222">esp32_water_level_tl136 - system overview</text>
+  <text x="40" y="70" font-size="15" fill="#666">Septic tank or rain-water tank level, reported over WiFi / MQTT</text>
+
+  <!-- ground and soil -->
+  <rect x="20" y="200" width="640" height="490" fill="url(#soil)"/>
+  <line x1="20" y1="200" x2="1180" y2="200" stroke="#7a6a4f" stroke-width="3"/>
+  <!-- tank -->
+  <rect x="80" y="235" width="470" height="415" fill="#f7f7f7" stroke="#8a8a8a" stroke-width="10"/>
+  <rect x="260" y="170" width="120" height="70" fill="#f7f7f7" stroke="#8a8a8a" stroke-width="8"/>
+  <rect x="245" y="160" width="150" height="14" fill="#6f6f6f"/>
+  <rect x="85" y="400" width="460" height="245" fill="url(#water)" opacity="0.9"/>
+  <path d="M85,400 q25,-6 50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t60,0" fill="none" stroke="#2c6aa8" stroke-width="2"/>
+  <text x="245" y="560" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">sewage / rain water</text>
+  <text x="315" y="268" font-size="15" fill="#666" text-anchor="middle">tank (concrete, plastic, ...)</text>
+
+  <!-- full line -->
+  <line x1="85" y1="300" x2="545" y2="300" stroke="#c0392b" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="540" y="292" font-size="13" fill="#c0392b" text-anchor="end">100 % (tank_full_mm)</text>
+
+  <!-- sensor and cable -->
+  <path d="M352,602 L352,152" fill="none" stroke="#222" stroke-width="3"/>
+  <path d="M352,250 C352,215 375,196 392,190 C430,180 460,190 468,178" fill="none" stroke="#222" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <rect x="340" y="602" width="24" height="34" rx="5" fill="#b7b7b7" stroke="#444" stroke-width="2"/>
+  <rect x="343" y="633" width="18" height="5" fill="#444"/>
+  <text x="374" y="622" font-size="14" fill="#fff" font-weight="bold">TL-136</text>
+  <text x="374" y="638" font-size="12" fill="#fff">4-20 mA, 2-wire</text>
+
+  <!-- dimensions -->
+  <line x1="110" y1="643" x2="110" y2="302" stroke="#c0392b" stroke-width="1.6" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <line x1="160" y1="643" x2="160" y2="402" stroke="#1f5fa8" stroke-width="1.8" marker-start="url(#arb)" marker-end="url(#arb)"/>
+  <text x="168" y="470" font-size="14" fill="#1f5fa8" font-weight="bold">level "mm"</text>
+  <text x="168" y="487" font-size="12" fill="#1f5fa8">reported</text>
+  <line x1="505" y1="606" x2="505" y2="402" stroke="#333" stroke-width="1.4" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <text x="497" y="455" font-size="13" fill="#fff" text-anchor="end">h = p / (ρ·g)</text>
+  <text x="497" y="471" font-size="11" fill="#fff" text-anchor="end">measured</text>
+    <text x="250" y="672" font-size="12" fill="#333">sensor_offset_mm = membrane height above the bottom</text>
+  <line x1="330" y1="662" x2="345" y2="641" stroke="#333" stroke-width="1"/>
+
+  <!-- box A: on the manhole lid -->
+  <rect x="304" y="90" width="96" height="62" rx="6" fill="#cfd8e3" stroke="#40546b" stroke-width="2"/>
+  <rect x="344" y="152" width="16" height="8" fill="#40546b"/>
+  <text x="352" y="116" font-size="13" text-anchor="middle" fill="#1d2b3a" font-weight="bold">sensor</text>
+  <text x="352" y="132" font-size="11" text-anchor="middle" fill="#1d2b3a">ESP32-C6, 18650</text>
+  <text x="296" y="112" font-size="13" text-anchor="end" fill="#40546b" font-weight="bold">A: on the lid</text>
+  <text x="296" y="128" font-size="11" text-anchor="end" fill="#40546b">cable through a gland</text>
+  <text x="296" y="142" font-size="11" text-anchor="end" fill="#40546b">in the lid</text>
+
+  <!-- box B: beside the manhole -->
+  <rect x="420" y="112" width="96" height="62" rx="6" fill="#eef2f7" stroke="#40546b" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="460" y="174" width="16" height="6" fill="#40546b"/>
+  <rect x="384" y="184" width="10" height="12" fill="#40546b"/>
+  <text x="468" y="138" font-size="13" text-anchor="middle" fill="#40546b" font-weight="bold">B: beside</text>
+  <text x="468" y="154" font-size="11" text-anchor="middle" fill="#40546b">cable through the</text>
+  <text x="468" y="166" font-size="11" text-anchor="middle" fill="#40546b">manhole side</text>
+  <text x="420" y="104" font-size="12" fill="#40546b">IP65 box, PG9 gland facing down</text>
+
+  <!-- radio -->
+  <g fill="none" stroke="#2e86de" stroke-width="2.5">
+    <path d="M540,128 q14,12 0,24"/><path d="M550,120 q22,20 0,40"/><path d="M560,112 q30,28 0,56"/>
+  </g>
+  <text x="600" y="150" font-size="13" fill="#2e86de">WiFi 2.4 GHz</text>
+
+  <!-- router / broker / HA -->
+  <rect x="790" y="104" width="110" height="52" rx="8" fill="#f2f2f2" stroke="#777" stroke-width="2"/>
+  <text x="845" y="135" font-size="15" text-anchor="middle">router</text>
+  <line x1="900" y1="130" x2="950" y2="130" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="952" y="98" width="130" height="64" rx="8" fill="#fff6e0" stroke="#d68910" stroke-width="2"/>
+  <text x="1017" y="125" font-size="15" text-anchor="middle" font-weight="bold">MQTT broker</text>
+  <text x="1017" y="144" font-size="12" text-anchor="middle" fill="#555">Mosquitto, ...</text>
+  <line x1="1017" y1="162" x2="1017" y2="238" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="1025" y="210" font-size="12" fill="#555">auto-discovery</text>
+
+  <!-- dashboard card -->
+  <rect x="800" y="240" width="360" height="250" rx="14" fill="#fafbfc" stroke="#aab4c0" stroke-width="2"/>
+  <text x="824" y="274" font-size="17" font-weight="bold" fill="#222">Home Assistant / dashboard</text>
+  <rect x="826" y="296" width="70" height="170" rx="8" fill="#e6eef7" stroke="#8aa4c4"/>
+  <rect x="826" y="358" width="70" height="108" rx="0" fill="#3f7fbf"/>
+  <text x="861" y="420" font-size="18" fill="#fff" text-anchor="middle" font-weight="bold">63 %</text>
+  <text x="920" y="320" font-size="15" fill="#333">Level ............ 1260 mm</text>
+  <text x="920" y="348" font-size="15" fill="#333">Volume .......... 6300 L</text>
+  <text x="920" y="376" font-size="15" fill="#333">Sensor status ... ok</text>
+  <text x="920" y="404" font-size="15" fill="#333">Battery .......... 87 %</text>
+  <text x="920" y="432" font-size="15" fill="#333">WiFi signal ..... -67 dBm</text>
+  <text x="920" y="460" font-size="12" fill="#888">example values</text>
+
+  <!-- notes -->
+  <text x="700" y="560" font-size="15" fill="#222" font-weight="bold">How it works</text>
+  <text x="700" y="586" font-size="14" fill="#333">1. Every 30 min the ESP32-C6 wakes up from deep sleep.</text>
+  <text x="700" y="608" font-size="14" fill="#333">2. A 24 V boost powers the TL-136 loop for ~1.5 s only.</text>
+  <text x="700" y="630" font-size="14" fill="#333">3. 4-20 mA on a 100 Ω shunt -> water column above the sensor.</text>
+  <text x="700" y="652" font-size="14" fill="#333">4. Level, %, volume, battery are published over MQTT.</text>
+  <text x="700" y="674" font-size="14" fill="#333">5. The box sits on or beside the manhole; only the probe goes in.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiNDU1YWMzZS1mM2NmLTRiNTgtODU4Ny0yMWRmYWE1NmMxNDAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaHAafXdx/7altW/JIDsFlK4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3ZmQxZWM4YS0wMDZlLTRiODQtOTVjZC00NjVjYjg0ZmU3MmVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoLuTn2KjN7JKM5wIYeJVOIgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggpABrJ22QJSmxJd5oBHNuOXHIFW3JCyy1qx3dyYiju4KkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaBI6zFkTRBYhD9vwacgXAC4AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIBYsy2BUl3JD3FkbYa1aze5vGejWV1r1gk9tgROTTdyQZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GR8jZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmI0NTVhYzNlLWYzY2YtNGI1OC04NTg3LTIxZGZhYTU2YzE0MC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjc5YjNjZTA4LWY0ZDYtNGYwNy1hODYxLTQ0MzQ4ZTgwY2M0MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCkAGsnbZAlKbEl3mgEc245ccgVbckLLLWrHd3JiKO7gqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggVa/OLVQ6icDrzFuEv1rwJPPcttNKsPWi2LUH0aJOxV+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggHwOuAvfX+Bd5YZAsr2/FV/FC+hmdpndjzDk8+Z18m6d0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQCw49tEHm9w9m0Qzv8YEXOdXoWS8y70XUY9G5CqoxPYsN4FpCCsm/lUKuY0v6a7zTUtylrE+R3s79yjJCtF+4nE=</c2pa:manifest></metadata></svg>

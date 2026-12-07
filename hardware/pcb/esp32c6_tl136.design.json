@@ -1,0 +1,1133 @@
+{
+ "root": "7df2bf88-199e-58bf-84bf-c4e22a0e53ab",
+ "parts": [
+  {
+   "block": "USB input + ESD",
+   "ref": "J1",
+   "lib": "Connector_Generic",
+   "sym": "Conn_01x06",
+   "value": "USB PH2.0",
+   "fp": "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical",
+   "nets": {
+    "1": "VBUS",
+    "2": "USB_DM",
+    "3": "CC1",
+    "4": "CC2",
+    "5": "USB_DP",
+    "6": "GND"
+   },
+   "uuid": "6f8afbcc-3973-55fd-804c-60c59d4e5bf5",
+   "pinnames": {
+    "1": "Pin_1",
+    "2": "Pin_2",
+    "3": "Pin_3",
+    "4": "Pin_4",
+    "5": "Pin_5",
+    "6": "Pin_6"
+   }
+  },
+  {
+   "block": "USB input + ESD",
+   "ref": "R1",
+   "lib": "Device",
+   "sym": "R",
+   "value": "5.1k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "CC1",
+    "2": "GND"
+   },
+   "uuid": "0823aaf0-20c3-5ba4-aaf2-1e7d5e72f276",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "USB input + ESD",
+   "ref": "R2",
+   "lib": "Device",
+   "sym": "R",
+   "value": "5.1k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "CC2",
+    "2": "GND"
+   },
+   "uuid": "f459d5bd-9d7c-5113-a3e8-f7515700c306",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "USB input + ESD",
+   "ref": "U3",
+   "lib": "Power_Protection",
+   "sym": "USBLC6-2SC6",
+   "value": "USBLC6-2SC6",
+   "fp": "Package_TO_SOT_SMD:SOT-23-6",
+   "nets": {
+    "1": "USB_DP",
+    "6": "USB_DP",
+    "3": "USB_DM",
+    "4": "USB_DM",
+    "2": "GND",
+    "5": "VBUS"
+   },
+   "uuid": "e0f62346-a279-57be-83b3-a9b5b2435db2",
+   "pinnames": {
+    "1": "I/O1",
+    "2": "GND",
+    "3": "I/O2",
+    "4": "I/O2",
+    "5": "VBUS",
+    "6": "I/O1"
+   }
+  },
+  {
+   "block": "18650 cell + protection",
+   "ref": "BT1",
+   "lib": "Device",
+   "sym": "Battery_Cell",
+   "value": "18650",
+   "fp": "Battery:BatteryHolder_MPD_BH-18650-PC",
+   "nets": {
+    "1": "CELL+",
+    "2": "BAT-"
+   },
+   "uuid": "0de74493-1687-5186-acf1-9bac33ed534d",
+   "pinnames": {
+    "1": "+",
+    "2": "-"
+   }
+  },
+  {
+   "block": "18650 cell + protection",
+   "ref": "Q6",
+   "lib": "Transistor_FET",
+   "sym": "AO3401A",
+   "value": "AO3401A",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "BAT-",
+    "2": "BAT+",
+    "3": "CELL+"
+   },
+   "uuid": "d6b96f09-52aa-554e-bd02-39b2815840fb",
+   "pinnames": {
+    "1": "G",
+    "2": "S",
+    "3": "D"
+   }
+  },
+  {
+   "block": "Li-ion charger (TP4056)",
+   "ref": "U2",
+   "lib": "Battery_Management",
+   "sym": "TP4056-42-ESOP8",
+   "value": "TP4056",
+   "fp": "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm",
+   "nets": {
+    "1": "GND",
+    "2": "CHG_PROG",
+    "3": "GND",
+    "4": "VBUS",
+    "5": "BAT+",
+    "6": "CHG_DONE",
+    "7": "CHG_STAT",
+    "8": "VBUS",
+    "9": "GND"
+   },
+   "uuid": "ae0269eb-f80b-5f04-bde0-45d4460ae942",
+   "pinnames": {
+    "1": "TEMP",
+    "2": "PROG",
+    "3": "GND",
+    "4": "V_{CC}",
+    "5": "BAT",
+    "6": "~{STDBY}",
+    "7": "~{CHRG}",
+    "8": "CE",
+    "9": "EPAD"
+   }
+  },
+  {
+   "block": "Li-ion charger (TP4056)",
+   "ref": "R3",
+   "lib": "Device",
+   "sym": "R",
+   "value": "2.4k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "CHG_PROG",
+    "2": "GND"
+   },
+   "uuid": "1d4c44d2-3e0e-5c75-992d-6f460f568853",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "Li-ion charger (TP4056)",
+   "ref": "C1",
+   "lib": "Device",
+   "sym": "C",
+   "value": "4.7uF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "VBUS",
+    "2": "GND"
+   },
+   "uuid": "d1f42abb-7977-5c13-8acb-379b892c588a",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "Li-ion charger (TP4056)",
+   "ref": "C2",
+   "lib": "Device",
+   "sym": "C",
+   "value": "4.7uF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "BAT+",
+    "2": "GND"
+   },
+   "uuid": "dcd0f08a-ee3b-5ef8-8509-d3e7169e5f79",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "Li-ion charger (TP4056)",
+   "ref": "R4",
+   "lib": "Device",
+   "sym": "R",
+   "value": "1k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "+3V3",
+    "2": "CHG_LED"
+   },
+   "uuid": "a9b0b360-ba02-52ec-9243-27c7f031909f",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "Li-ion charger (TP4056)",
+   "ref": "D1",
+   "lib": "Device",
+   "sym": "LED",
+   "value": "CHG",
+   "fp": "LED_SMD:LED_0603_1608Metric",
+   "nets": {
+    "1": "CHG_STAT",
+    "2": "CHG_LED"
+   },
+   "uuid": "4fcc6946-b417-554c-a9d7-b346d3a7a786",
+   "pinnames": {
+    "1": "K",
+    "2": "A"
+   }
+  },
+  {
+   "block": "Li-ion charger (TP4056)",
+   "ref": "R17",
+   "lib": "Device",
+   "sym": "R",
+   "value": "1k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "+3V3",
+    "2": "CHG_DONE_LED"
+   },
+   "uuid": "17875a34-92d7-5083-b8d9-95cad9cec514",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "Li-ion charger (TP4056)",
+   "ref": "D6",
+   "lib": "Device",
+   "sym": "LED",
+   "value": "DONE",
+   "fp": "LED_SMD:LED_0603_1608Metric",
+   "nets": {
+    "1": "CHG_DONE",
+    "2": "CHG_DONE_LED"
+   },
+   "uuid": "04687fa7-8013-5a97-bf73-e80f459615d4",
+   "pinnames": {
+    "1": "K",
+    "2": "A"
+   }
+  },
+  {
+   "block": "Li-ion charger (TP4056)",
+   "ref": "R5",
+   "lib": "Device",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "+3V3",
+    "2": "CHG_STAT"
+   },
+   "uuid": "5b078a0e-99f7-5ace-96bb-2fe0afb89589",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "18650 cell + protection",
+   "ref": "U4",
+   "lib": "Battery_Management",
+   "sym": "DW01A",
+   "value": "DW01A",
+   "fp": "Package_TO_SOT_SMD:SOT-23-6",
+   "nets": {
+    "1": "PROT_OD",
+    "2": "PROT_CS",
+    "3": "PROT_OC",
+    "5": "PROT_VCC",
+    "6": "BAT-"
+   },
+   "uuid": "7a16a05c-c955-57ba-8797-836d7a6329e6",
+   "pinnames": {
+    "1": "OD",
+    "2": "CS",
+    "3": "OC",
+    "5": "VCC",
+    "6": "GND",
+    "4": "TD"
+   }
+  },
+  {
+   "block": "18650 cell + protection",
+   "ref": "Q1",
+   "lib": "Transistor_FET",
+   "sym": "AO3400A",
+   "value": "AO3400A",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "PROT_OD",
+    "2": "BAT-",
+    "3": "PROT_MID"
+   },
+   "uuid": "e2dd10de-4490-5332-bf3c-9bb88ef81965",
+   "pinnames": {
+    "1": "G",
+    "2": "S",
+    "3": "D"
+   }
+  },
+  {
+   "block": "18650 cell + protection",
+   "ref": "Q2",
+   "lib": "Transistor_FET",
+   "sym": "AO3400A",
+   "value": "AO3400A",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "PROT_OC",
+    "2": "GND",
+    "3": "PROT_MID"
+   },
+   "uuid": "d667a3a9-7476-5969-9ec8-d9cc3ef06788",
+   "pinnames": {
+    "1": "G",
+    "2": "S",
+    "3": "D"
+   }
+  },
+  {
+   "block": "18650 cell + protection",
+   "ref": "R6",
+   "lib": "Device",
+   "sym": "R",
+   "value": "100",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "BAT+",
+    "2": "PROT_VCC"
+   },
+   "uuid": "e2d38751-cc26-58c2-a7cd-aa782b40a334",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "18650 cell + protection",
+   "ref": "R7",
+   "lib": "Device",
+   "sym": "R",
+   "value": "1k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "PROT_CS",
+    "2": "GND"
+   },
+   "uuid": "ffb8128a-9497-5806-89a1-330c5c5071b6",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "18650 cell + protection",
+   "ref": "C3",
+   "lib": "Device",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "PROT_VCC",
+    "2": "BAT-"
+   },
+   "uuid": "f5c0dd60-6220-5dd5-8074-9321b7c807f1",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "3V3 LDO",
+   "ref": "U6",
+   "lib": "Regulator_Linear",
+   "sym": "AP2112K-3.3",
+   "value": "AP2112K-3.3",
+   "fp": "Package_TO_SOT_SMD:SOT-23-5",
+   "nets": {
+    "1": "SYS",
+    "2": "GND",
+    "3": "SYS",
+    "5": "+3V3"
+   },
+   "uuid": "0daaab6f-2fcd-5713-ae61-f00e40dbad80",
+   "pinnames": {
+    "1": "VIN",
+    "2": "GND",
+    "3": "EN",
+    "4": "NC",
+    "5": "VOUT"
+   }
+  },
+  {
+   "block": "3V3 LDO",
+   "ref": "C4",
+   "lib": "Device",
+   "sym": "C",
+   "value": "10uF",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "SYS",
+    "2": "GND"
+   },
+   "uuid": "7d5da999-ce7b-5704-89be-73a2e3ef2bee",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "3V3 LDO",
+   "ref": "C5",
+   "lib": "Device",
+   "sym": "C",
+   "value": "22uF",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "uuid": "4629a897-a37a-5ae3-996f-a115e02594eb",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "Power path (USB / battery -> SYS)",
+   "ref": "D7",
+   "lib": "Device",
+   "sym": "D_Schottky",
+   "value": "SS14",
+   "fp": "Diode_SMD:D_SMA",
+   "nets": {
+    "1": "SYS",
+    "2": "VBUS"
+   },
+   "uuid": "d95d4b5a-846c-5d8b-94d7-326f80bac2d4",
+   "pinnames": {
+    "1": "K",
+    "2": "A"
+   }
+  },
+  {
+   "block": "Power path (USB / battery -> SYS)",
+   "ref": "Q5",
+   "lib": "Transistor_FET",
+   "sym": "AO3401A",
+   "value": "AO3401A",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "VBUS",
+    "2": "SYS",
+    "3": "BAT+"
+   },
+   "uuid": "d9455aa6-69bb-5c93-af5b-40ae33566c78",
+   "pinnames": {
+    "1": "G",
+    "2": "S",
+    "3": "D"
+   }
+  },
+  {
+   "block": "Power path (USB / battery -> SYS)",
+   "ref": "R21",
+   "lib": "Device",
+   "sym": "R",
+   "value": "100k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "VBUS",
+    "2": "GND"
+   },
+   "uuid": "9ed6c199-35c0-568a-9c2d-28f6c19efa05",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "Power path (USB / battery -> SYS)",
+   "ref": "C14",
+   "lib": "Device",
+   "sym": "C",
+   "value": "10uF",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "SYS",
+    "2": "GND"
+   },
+   "uuid": "f9f9d8ab-0b7f-5a68-9a62-50e36d2f7304",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "Loop supply boost (MT3608 -> 24V)",
+   "ref": "U5",
+   "lib": "Regulator_Switching",
+   "sym": "MT3608",
+   "value": "MT3608",
+   "fp": "Package_TO_SOT_SMD:SOT-23-6",
+   "nets": {
+    "1": "BOOST_SW",
+    "2": "GND",
+    "3": "BOOST_FB",
+    "4": "BOOST_VIN",
+    "5": "BOOST_VIN"
+   },
+   "uuid": "5368bccd-07a7-5953-a066-d7d828073978",
+   "pinnames": {
+    "1": "SW",
+    "2": "GND",
+    "3": "FB",
+    "4": "EN",
+    "5": "IN",
+    "6": "NC"
+   }
+  },
+  {
+   "block": "Loop supply boost (MT3608 -> 24V)",
+   "ref": "L1",
+   "lib": "Device",
+   "sym": "L",
+   "value": "22uH",
+   "fp": "Inductor_SMD:L_Taiyo-Yuden_NR-40xx",
+   "nets": {
+    "1": "BOOST_VIN",
+    "2": "BOOST_SW"
+   },
+   "uuid": "d021dccf-ade8-552e-b652-d0f77a61b86e",
+   "pinnames": {
+    "1": "1",
+    "2": "2"
+   }
+  },
+  {
+   "block": "Loop supply boost (MT3608 -> 24V)",
+   "ref": "D2",
+   "lib": "Device",
+   "sym": "D_Schottky",
+   "value": "SS14",
+   "fp": "Diode_SMD:D_SMA",
+   "nets": {
+    "1": "LOOP_V",
+    "2": "BOOST_SW"
+   },
+   "uuid": "bf1eb661-bdf3-5394-bc1e-7420edf84c31",
+   "pinnames": {
+    "1": "K",
+    "2": "A"
+   }
+  },
+  {
+   "block": "Loop supply boost (MT3608 -> 24V)",
+   "ref": "C6",
+   "lib": "Device",
+   "sym": "C",
+   "value": "10uF",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "BOOST_VIN",
+    "2": "GND"
+   },
+   "uuid": "0d331bcb-e9df-53dd-9bb2-674ddd1e6c1c",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "Loop supply boost (MT3608 -> 24V)",
+   "ref": "C7",
+   "lib": "Device",
+   "sym": "C",
+   "value": "10uF/50V",
+   "fp": "Capacitor_SMD:C_1206_3216Metric",
+   "nets": {
+    "1": "LOOP_V",
+    "2": "GND"
+   },
+   "uuid": "0df4d9ad-31bc-5be5-9982-518fc94cdb6f",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "Loop supply boost (MT3608 -> 24V)",
+   "ref": "C8",
+   "lib": "Device",
+   "sym": "C",
+   "value": "10uF/50V",
+   "fp": "Capacitor_SMD:C_1206_3216Metric",
+   "nets": {
+    "1": "LOOP_V",
+    "2": "GND"
+   },
+   "uuid": "a8ad157e-d0d9-5596-9b65-4b4e2b991c84",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "Loop supply boost (MT3608 -> 24V)",
+   "ref": "R8",
+   "lib": "Device",
+   "sym": "R",
+   "value": "390k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LOOP_V",
+    "2": "BOOST_FB"
+   },
+   "uuid": "8d3c8bff-09ea-561e-bbc0-f8e68dd052d3",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "Loop supply boost (MT3608 -> 24V)",
+   "ref": "R9",
+   "lib": "Device",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "BOOST_FB",
+    "2": "GND"
+   },
+   "uuid": "c9c09701-34c8-59e8-920c-42f6bf2ff561",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "Loop supply boost (MT3608 -> 24V)",
+   "ref": "Q3",
+   "lib": "Transistor_FET",
+   "sym": "AO3401A",
+   "value": "AO3401A",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "PFET_G",
+    "2": "SYS",
+    "3": "BOOST_VIN"
+   },
+   "uuid": "9d86cea6-4f79-5179-a238-6b03edd2b120",
+   "pinnames": {
+    "1": "G",
+    "2": "S",
+    "3": "D"
+   }
+  },
+  {
+   "block": "Loop supply boost (MT3608 -> 24V)",
+   "ref": "Q4",
+   "lib": "Transistor_FET",
+   "sym": "2N7002",
+   "value": "2N7002",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "BOOST_EN",
+    "2": "GND",
+    "3": "PFET_G"
+   },
+   "uuid": "c95c7e6f-8b2a-56dd-8c14-c9e82801777d",
+   "pinnames": {
+    "1": "G",
+    "2": "S",
+    "3": "D"
+   }
+  },
+  {
+   "block": "Loop supply boost (MT3608 -> 24V)",
+   "ref": "R10",
+   "lib": "Device",
+   "sym": "R",
+   "value": "100k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "BOOST_EN",
+    "2": "GND"
+   },
+   "uuid": "6ff2fb06-214f-5c67-8c02-0c47a9ef4987",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "Loop supply boost (MT3608 -> 24V)",
+   "ref": "R19",
+   "lib": "Device",
+   "sym": "R",
+   "value": "100k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "SYS",
+    "2": "PFET_G"
+   },
+   "uuid": "8804d726-7739-59fb-9264-ecb4585db287",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "TL-136 4-20 mA interface",
+   "ref": "J2",
+   "lib": "Connector_Generic",
+   "sym": "Conn_01x02",
+   "value": "TL-136 (+ / -)",
+   "fp": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+   "nets": {
+    "1": "LOOP_V",
+    "2": "SENSE_IN"
+   },
+   "uuid": "5a638602-77b0-5c7b-9797-b995d3d38ef7",
+   "pinnames": {
+    "1": "Pin_1",
+    "2": "Pin_2"
+   }
+  },
+  {
+   "block": "TL-136 4-20 mA interface",
+   "ref": "D4",
+   "lib": "Device",
+   "sym": "D_TVS",
+   "value": "SMAJ28CA",
+   "fp": "Diode_SMD:D_SMA",
+   "nets": {
+    "1": "LOOP_V",
+    "2": "GND"
+   },
+   "uuid": "53a45f4f-24e3-5031-b837-295c5f11b229",
+   "pinnames": {
+    "1": "A1",
+    "2": "A2"
+   }
+  },
+  {
+   "block": "TL-136 4-20 mA interface",
+   "ref": "R11",
+   "lib": "Device",
+   "sym": "R",
+   "value": "100 0.1%",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "SENSE_IN",
+    "2": "GND"
+   },
+   "uuid": "9fde6504-2856-54bf-9ed5-2689dcc7673b",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "TL-136 4-20 mA interface",
+   "ref": "R12",
+   "lib": "Device",
+   "sym": "R",
+   "value": "1k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "SENSE_IN",
+    "2": "SENSE_ADC"
+   },
+   "uuid": "278c1d46-44bc-5676-80d7-dd76dd15e5ad",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "TL-136 4-20 mA interface",
+   "ref": "C9",
+   "lib": "Device",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "SENSE_ADC",
+    "2": "GND"
+   },
+   "uuid": "40ae84dd-58f3-563e-b0e8-3238b88be1ce",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "TL-136 4-20 mA interface",
+   "ref": "D3",
+   "lib": "Diode",
+   "sym": "BAT54S",
+   "value": "BAT54S",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "GND",
+    "2": "+3V3",
+    "3": "SENSE_ADC"
+   },
+   "uuid": "0cb1918d-d8f3-590b-a9d4-5a8da748e84a",
+   "pinnames": {
+    "1": "A",
+    "2": "K",
+    "3": "COM"
+   }
+  },
+  {
+   "block": "TL-136 4-20 mA interface",
+   "ref": "R13",
+   "lib": "Device",
+   "sym": "R",
+   "value": "100k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "BAT+",
+    "2": "VBAT_SENSE"
+   },
+   "uuid": "9b017258-8c05-53e1-9622-e0565347777b",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "TL-136 4-20 mA interface",
+   "ref": "R14",
+   "lib": "Device",
+   "sym": "R",
+   "value": "100k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "VBAT_SENSE",
+    "2": "GND"
+   },
+   "uuid": "403ffbca-080b-5eef-b37c-05ba202216c9",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "TL-136 4-20 mA interface",
+   "ref": "C10",
+   "lib": "Device",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "VBAT_SENSE",
+    "2": "GND"
+   },
+   "uuid": "9531131a-f8b7-51da-85d0-524351e46e9d",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "ESP32-C6 MCU",
+   "ref": "U1",
+   "lib": "MCU_Espressif",
+   "sym": "ESP32-C6-WROOM-1-N8",
+   "value": "ESP32-C6-WROOM-1-N8",
+   "fp": "RF_Module:ESP32-C6-WROOM-1",
+   "nets": {
+    "1": "GND",
+    "2": "+3V3",
+    "3": "EN",
+    "8": "SENSE_ADC",
+    "9": "VBAT_SENSE",
+    "7": "BOOST_EN",
+    "6": "CHG_STAT",
+    "11": "LED_STATUS",
+    "15": "BOOT",
+    "27": "BOOT",
+    "10": "STRAP_IO8",
+    "13": "USB_DM",
+    "14": "USB_DP",
+    "28": "GND",
+    "29": "GND",
+    "30": "GND",
+    "31": "GND",
+    "32": "GND",
+    "33": "GND",
+    "34": "GND",
+    "35": "GND",
+    "36": "GND",
+    "37": "GND"
+   },
+   "nc_ok": [
+    "22",
+    "12",
+    "24",
+    "25"
+   ],
+   "uuid": "92d553eb-7c43-54ad-b1e6-98d69919406f",
+   "pinnames": {
+    "1": "GND",
+    "2": "3V3",
+    "3": "EN",
+    "4": "IO4",
+    "5": "IO5",
+    "6": "IO6",
+    "7": "IO7",
+    "8": "IO0",
+    "9": "IO1",
+    "10": "IO8",
+    "11": "IO10",
+    "12": "IO11",
+    "13": "IO12",
+    "14": "IO13",
+    "15": "IO9",
+    "16": "IO18",
+    "17": "IO19",
+    "18": "IO20",
+    "19": "IO21",
+    "20": "IO22",
+    "21": "IO23",
+    "22": "NC",
+    "23": "IO15",
+    "24": "RXD0",
+    "25": "TXD0",
+    "26": "IO3",
+    "27": "IO2",
+    "28": "GND",
+    "29": "GND",
+    "30": "GND",
+    "31": "GND",
+    "32": "GND",
+    "33": "GND",
+    "34": "GND",
+    "35": "GND",
+    "36": "GND",
+    "37": "GND"
+   }
+  },
+  {
+   "block": "ESP32-C6 MCU",
+   "ref": "C11",
+   "lib": "Device",
+   "sym": "C",
+   "value": "10uF",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "uuid": "63de1e87-33dd-5879-a4b7-b05fc9efbbcd",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "ESP32-C6 MCU",
+   "ref": "C12",
+   "lib": "Device",
+   "sym": "C",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "uuid": "74b090ed-218b-5025-800e-a5d8480c5628",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "ESP32-C6 MCU",
+   "ref": "R15",
+   "lib": "Device",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "+3V3",
+    "2": "EN"
+   },
+   "uuid": "33c452a4-c724-5755-9166-4ad7f5d4f5bd",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "ESP32-C6 MCU",
+   "ref": "C13",
+   "lib": "Device",
+   "sym": "C",
+   "value": "1uF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "EN",
+    "2": "GND"
+   },
+   "uuid": "a67718a3-640a-5659-85e6-fbf3bd1cf31d",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "ESP32-C6 MCU",
+   "ref": "SW2",
+   "lib": "Switch",
+   "sym": "SW_Push",
+   "value": "BOOT",
+   "fp": "Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92",
+   "nets": {
+    "1": "BOOT",
+    "2": "GND"
+   },
+   "uuid": "539dd083-2b64-5bd6-b0a4-21bb0c84fad9",
+   "pinnames": {
+    "1": "1",
+    "2": "2"
+   }
+  },
+  {
+   "block": "ESP32-C6 MCU",
+   "ref": "R18",
+   "lib": "Device",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "+3V3",
+    "2": "BOOT"
+   },
+   "uuid": "c960e8ab-65be-5f74-8997-fad45aa057ab",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "ESP32-C6 MCU",
+   "ref": "R22",
+   "lib": "Device",
+   "sym": "R",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "+3V3",
+    "2": "STRAP_IO8"
+   },
+   "uuid": "7324fddd-b978-5c5a-bfe4-4b7b075def25",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "ESP32-C6 MCU",
+   "ref": "R16",
+   "lib": "Device",
+   "sym": "R",
+   "value": "1k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "LED_STATUS",
+    "2": "LED_A"
+   },
+   "uuid": "8832625b-64b2-52c9-9176-9b4fd48b634f",
+   "pinnames": {
+    "1": "",
+    "2": ""
+   }
+  },
+  {
+   "block": "ESP32-C6 MCU",
+   "ref": "D5",
+   "lib": "Device",
+   "sym": "LED",
+   "value": "STATUS",
+   "fp": "LED_SMD:LED_0603_1608Metric",
+   "nets": {
+    "1": "GND",
+    "2": "LED_A"
+   },
+   "uuid": "bb3b2c1b-ccbb-5a53-b8cb-34ef3735711a",
+   "pinnames": {
+    "1": "K",
+    "2": "A"
+   }
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+# Release, step 2: runs when a "Release vX.Y.Z" pull request (branch
+# release/vX.Y.Z, opened by release.yml) is merged. Tags the merge commit,
+# builds it and publishes the GitHub release with the firmware files.
+name: Publish release
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    if: github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'release/v')
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      tag: ${{ steps.v.outputs.tag }}
+    steps:
+      - name: Version from the branch name
+        id: v
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          version="${HEAD_REF#release/v}"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "bad branch name $HEAD_REF"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the merge commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+
+      - name: Tag it
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "${{ steps.v.outputs.tag }}" -m "ESP32 Water Level TL-136 ${{ steps.v.outputs.version }}"
+          git push origin "${{ steps.v.outputs.tag }}"
+
+      - name: Release notes (this version's part of CHANGELOG.md)
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          awk -v v="## $VERSION " 'index($0, v) == 1 {on = 1; next} on && /^## / {exit} on' CHANGELOG.md > release_notes.md
+          cat release_notes.md
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-notes
+          path: release_notes.md
+
+  build:
+    needs: tag
+    uses: ./.github/workflows/build.yml
+    with:
+      ref: ${{ needs.tag.outputs.tag }}
+
+  publish:
+    needs: [tag, build]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware
+          path: firmware
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-notes
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.tag.outputs.tag }}
+          VERSION: ${{ needs.tag.outputs.version }}
+        run: |
+          cd firmware
+          n=esp32_water_level_tl136
+          mv "$n.bin"      "$n-$VERSION.bin"
+          mv "$n.elf"      "$n-$VERSION.elf"
+          mv "$n-full.bin" "$n-$VERSION-full.bin"
+          {
+            cat ../release_notes.md
+            echo
+            echo "### Files"
+            echo "- \`$n-$VERSION.bin\`: the application. For OTA publish its https URL (the asset link of this release) to \`<base>/config/ota_url/set\`."
+            echo "- \`$n-$VERSION-full.bin\`: complete image for a first install over USB: \`esptool.py --chip esp32c6 write_flash 0x0 $n-$VERSION-full.bin\`."
+            echo "- \`bootloader.bin\`, \`partition-table.bin\`, \`ota_data_initial.bin\`: the same as separate parts (offsets 0x0, 0x8000, 0xf000; app at 0x20000)."
+            echo "- \`$n-$VERSION.elf\`: for debugging / decoding crash backtraces."
+          } > notes.md
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "ESP32 Water Level TL-136 $VERSION" \
+            --notes-file notes.md \
+            "$n-$VERSION.bin" "$n-$VERSION-full.bin" bootloader.bin partition-table.bin ota_data_initial.bin "$n-$VERSION.elf"

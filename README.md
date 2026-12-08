@@ -121,9 +121,6 @@ automatically, hold **BOOT** while connecting USB (with the cell removed).
 Compile-time defaults (WiFi, MQTT, pins, tank geometry) can be set in
 `idf.py menuconfig`, but normally the device is configured at runtime.
 
-GitHub Actions builds the firmware on every push and attaches the binaries to a
-release when a `v*` tag is pushed.
-
 ## First setup
 
 1. Insert the 18650 cell or connect USB. With no WiFi/MQTT configuration the

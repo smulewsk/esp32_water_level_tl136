@@ -118,8 +118,6 @@ programowania, przytrzymaj **BOOT** podczas podłączania USB (bez ogniwa).
 Domyślne wartości (WiFi, MQTT, piny, geometria zbiornika) można ustawić
 w `idf.py menuconfig`, ale zwykle konfiguruje się urządzenie w trakcie pracy.
 
-GitHub Actions kompiluje firmware przy każdym pushu, a po wypchnięciu taga
-`v*` dołącza pliki binarne do release'u.
 
 ## Pierwsze uruchomienie
 
